@@ -68,15 +68,15 @@ global_floating_type TermOnSquare::compute_sum(const mrock::symbolic_operators::
         value *= this->model->compute_coefficient(coeff, Eigen::Vector2i::Zero());
     } else {
         value *= this->model->compute_coefficient(coeff, compute_momentum_no_q(coeff.momenta.front(), k, l));
-        if (coeff.depends_on('q'))
+        if (coeff.depends_on('K'))
             sum_of_all_index = 1;
     }
 
     // Compute sum
-    const int q_dependend = term.which_operator_depends_on('q');
-    mrock::symbolic_operators::WickOperator const* const summed_op = &(term.operators[q_dependend]);
+    const int K_dependend = term.which_operator_depends_on('K');
+    mrock::symbolic_operators::WickOperator const* const summed_op = &(term.operators[K_dependend]);
     mrock::symbolic_operators::WickOperator const* const other_op =
-        term.is_bilinear() ? nullptr : &(term.operators[q_dependend == 0]);
+        term.is_bilinear() ? nullptr : &(term.operators[K_dependend == 0]);
     int index = static_cast<int>(summed_op->type);
     if (summed_op->type == mrock::symbolic_operators::OperatorType::CDW ||
         summed_op->type == mrock::symbolic_operators::OperatorType::Number) {

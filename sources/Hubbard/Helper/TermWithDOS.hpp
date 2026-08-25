@@ -102,14 +102,14 @@ namespace Hubbard::Helper {
 			if (term.sums.momenta.size() > 0U) {
 				if (term.is_bilinear()) {
 					// bilinear
-					return getCoefficient() * this->getSumOfAll(term.operators.front(), term.get_first_coefficient().depends_on('q'));
+					return getCoefficient() * this->getSumOfAll(term.operators.front(), term.get_first_coefficient().depends_on('K'));
 				}
 				else if (term.is_quartic()) {
 					// quartic
-					int q_dependend = term.which_operator_depends_on('q');
-					if (q_dependend < 0) throw std::invalid_argument("Suming q, but no operator depends on q.");
+					int K_dependend = term.which_operator_depends_on('K');
+					if (K_dependend < 0) throw std::invalid_argument("Suming K, but no operator depends on K.");
 
-					return getCoefficientAndExpec(q_dependend == 0) * this->getSumOfAll(term.operators[q_dependend], term.get_first_coefficient().depends_on('q'));
+					return getCoefficientAndExpec(K_dependend == 0) * this->getSumOfAll(term.operators[K_dependend], term.get_first_coefficient().depends_on('K'));
 				}
 			}
 
