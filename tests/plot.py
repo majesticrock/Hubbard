@@ -163,7 +163,7 @@ def create_plot(name):
     # dtype=complex is used because the continued fraction is evaluated at
     # complex frequencies.
     w_lin = np.linspace(
-        -0.01,
+        -0.001,
         pd_data["continuum_boundaries"][1] + 0.3,
         5000,
         dtype=complex
@@ -244,10 +244,16 @@ def create_plot(name):
     # is shown in the same units as the frequency grid, i.e. omega / t.
     resolvents.mark_continuum(ax)
 
+    ax.set_xlim(
+        np.min(w_lin.real),
+        np.max(w_lin.real)
+    )
     ax.set_title(f"Hubbard: {name}")
     ax.legend()
     fig.tight_layout()
     fig.savefig(f"test_result_{name}.pdf")
+    if "--show" in sys.argv[2:]:
+        plt.show()
 
 
 # Command-line interface:
