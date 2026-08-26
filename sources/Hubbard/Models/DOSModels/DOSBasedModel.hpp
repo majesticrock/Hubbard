@@ -191,7 +191,7 @@ namespace Hubbard::Models::DOSModels {
 		inline global_floating_type compute_coefficient(const mrock::symbolic_operators::Coefficient& coeff, const global_floating_type& gamma) const {
 			if (coeff.name == "\\epsilon_0") {
 				if (!coeff.depends_on('k')) throw std::runtime_error("Epsilon should always be k-dependent.");
-				return ((coeff.momenta.front().add_Q ? 2 * gamma : -2 * gamma) - this->chemical_potential);
+				return ((coeff.momenta.front().add_PI ? 2 * gamma : -2 * gamma) - this->chemical_potential);
 			}
 			if (coeff.name == "\\frac{U}{N}") {
 				return this->U_OVER_N;

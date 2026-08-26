@@ -47,7 +47,7 @@ Eigen::Vector2i TermOnSquare::compute_momentum_no_q(const mrock::symbolic_operat
                 break;
         }
     }
-    if (momentum.add_Q) {
+    if (momentum.add_PI) {
         momentum_value(0) += Constants::DISCRETIZATION;
         momentum_value(1) += Constants::DISCRETIZATION;
     }

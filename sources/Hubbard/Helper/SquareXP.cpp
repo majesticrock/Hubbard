@@ -16,7 +16,7 @@ void SquareXP::fill_block_M(int i, int j) {
         for (int k = 0; k < sum_limit; ++k) {
             if (term.delta_momenta.size() > 0U) {
                 int l{k};
-                if (term.delta_momenta[0].first.add_Q != term.delta_momenta[0].second.add_Q) {
+                if (term.delta_momenta[0].first.add_PI != term.delta_momenta[0].second.add_PI) {
                     l = addQTo(k);
                 }
                 if (term.delta_momenta[0].second.momentum_list.size() == 2U) {
@@ -62,7 +62,7 @@ void SquareXP::fill_block_N(int i, int j) {
         for (int k = 0; k < sum_limit; ++k) {
             if (term.delta_momenta.size() > 0U) {
                 int l{k};
-                if (term.delta_momenta[0].first.add_Q != term.delta_momenta[0].second.add_Q) {
+                if (term.delta_momenta[0].first.add_PI != term.delta_momenta[0].second.add_PI) {
                     l = addQTo(k);
                 }
                 if (term.delta_momenta[0].second.momentum_list.size() == 2U) {

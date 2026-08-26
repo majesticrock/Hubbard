@@ -36,7 +36,7 @@ namespace Hubbard::Helper {
 				{
 					if (term.delta_momenta.size() > 0U) {
 						int l{ k };
-						if (term.delta_momenta[0].first.add_Q != term.delta_momenta[0].second.add_Q) {
+						if (term.delta_momenta[0].first.add_PI != term.delta_momenta[0].second.add_PI) {
 							l = this->model->shiftByQ(k);
 						}
 						if (l >= inner_sum_limit) {
@@ -81,7 +81,7 @@ namespace Hubbard::Helper {
 				{
 					if (term.delta_momenta.size() > 0U) {
 						int l{ k };
-						if (term.delta_momenta[0].first.add_Q != term.delta_momenta[0].second.add_Q) {
+						if (term.delta_momenta[0].first.add_PI != term.delta_momenta[0].second.add_PI) {
 							l = this->model->shiftByQ(k);
 						}
 						if (l >= inner_sum_limit) {

@@ -15,7 +15,7 @@ namespace Hubbard::Helper {
 				{
 					if (!term.delta_momenta.empty()) {
 						int l{ k };
-						if (term.delta_momenta[0].first.add_Q != term.delta_momenta[0].second.add_Q) {
+						if (term.delta_momenta[0].first.add_PI != term.delta_momenta[0].second.add_PI) {
 							// delta gamma, -gamma'
 							l = this->model->shiftByQ(k);
 						}
@@ -41,7 +41,7 @@ namespace Hubbard::Helper {
 				{
 					if (!term.delta_momenta.empty()) {
 						int l{ k };
-						if (term.delta_momenta[0].first.add_Q != term.delta_momenta[0].second.add_Q) {
+						if (term.delta_momenta[0].first.add_PI != term.delta_momenta[0].second.add_PI) {
 							// delta gamma, -gamma'
 							l = this->model->shiftByQ(k);
 						}

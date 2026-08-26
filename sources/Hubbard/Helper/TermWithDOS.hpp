@@ -57,7 +57,7 @@ namespace Hubbard::Helper {
 			}
 
 			auto offset = [&op, &gamma_idx, this]() -> int {
-				if (op.momentum.add_Q) {
+				if (op.momentum.add_PI) {
 					return this->model->shiftByQ(gamma_idx);
 				}
 				return gamma_idx;
