@@ -33,7 +33,7 @@ Eigen::Vector2i TermOnSquare::compute_momentum_no_q(const mrock::symbolic_operat
                                                     const Eigen::Vector2i& l) const {
     Eigen::Vector2i momentum_value = Eigen::Vector2i::Zero();
     for (const auto& momentum_symbol : momentum.momentum_list) {
-        switch (static_cast<char>(momentum_symbol.name)) {
+        switch (static_cast<unsigned char>(momentum_symbol.name)) {
             case 'k':
                 momentum_value += momentum_symbol.factor * k;
                 break;
