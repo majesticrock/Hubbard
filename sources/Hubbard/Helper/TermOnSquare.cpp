@@ -8,9 +8,9 @@ global_floating_type TermOnSquare::getExpectationValue(const mrock::symbolic_ope
     int index = static_cast<int>(op.type);
     if (op.type == mrock::symbolic_operators::OperatorType::CDW ||
         op.type == mrock::symbolic_operators::OperatorType::Number) {
-        auto jt = wick_spin_offset.find(op.indizes[0]);
+        auto jt = wick_spin_offset.find(op.indices[0]);
         if (jt == wick_spin_offset.end())
-            throw std::runtime_error("Something went wrong while looking up the spin indizes.");
+            throw std::runtime_error("Something went wrong while looking up the spin indices.");
         index += jt->second;
     }
 
@@ -80,9 +80,9 @@ global_floating_type TermOnSquare::compute_sum(const mrock::symbolic_operators::
     int index = static_cast<int>(summed_op->type);
     if (summed_op->type == mrock::symbolic_operators::OperatorType::CDW ||
         summed_op->type == mrock::symbolic_operators::OperatorType::Number) {
-        auto jt = wick_spin_offset.find(summed_op->indizes[0]);
+        auto jt = wick_spin_offset.find(summed_op->indices[0]);
         if (jt == wick_spin_offset.end())
-            throw std::runtime_error("Something went wrong while looking up the spin indizes.");
+            throw std::runtime_error("Something went wrong while looking up the spin indices.");
         index += jt->second;
     }
     value *= sum_of_all(index, sum_of_all_index);
@@ -105,27 +105,27 @@ global_floating_type TermOnSquare::computeTerm(const mrock::symbolic_operators::
         return global_floating_type{};
 
     const std::vector<char>& momenta_plain = {'k', 'l'};
-    std::vector<Eigen::Vector2i> indizes = {{x(k), y(k)}, {x(l), y(l)}};
+    std::vector<Eigen::Vector2i> indices = {{x(k), y(k)}, {x(l), y(l)}};
     Eigen::Vector2i coeff_momentum;
 
     if (term.is_identity()) {
         if (term.has_single_coefficient()) {
-            coeff_momentum = compute_momentum_list(term.coefficients[0].momenta, indizes[0], indizes[1]);
+            coeff_momentum = compute_momentum_list(term.coefficients[0].momenta, indices[0], indices[1]);
             return term.get_factor() * this->model->compute_coefficient(term.coefficients[0], coeff_momentum);
         }
         return term.get_factor();
     }
 
     if (term.sums.has_momentum()) {
-        return compute_sum(term, indizes[0], indizes[1]);
+        return compute_sum(term, indices[0], indices[1]);
     }
 
     global_floating_type returnBuffer{1};
     for (const auto& op : term.operators) {
-        returnBuffer *= getExpectationValue(op, compute_momentum_no_q(op.momentum, indizes[0], indizes[1]));
+        returnBuffer *= getExpectationValue(op, compute_momentum_no_q(op.momentum, indices[0], indices[1]));
     }
     if (term.has_single_coefficient()) {
-        coeff_momentum = compute_momentum_list(term.coefficients[0].momenta, indizes[0], indizes[1]);
+        coeff_momentum = compute_momentum_list(term.coefficients[0].momenta, indices[0], indices[1]);
         return term.get_factor() * this->model->compute_coefficient(term.coefficients[0], coeff_momentum) *
                returnBuffer;
     }

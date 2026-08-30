@@ -27,7 +27,7 @@ namespace Hubbard {
 	// returns a value in [0, N_K), note that N_K = 2*constants::k_disc
 	inline void clean_factor_2pi(Eigen::Vector2i& toClean) {
 		// + Q is required for the modulo operation later
-		// as well as referencing, which works on indizes from 0 to [2pi] and not from [-pi] to [pi]
+		// as well as referencing, which works on indices from 0 to [2pi] and not from [-pi] to [pi]
 		for (int i = 0; i < 2; i++)
 		{
 			toClean(i) += Constants::DISCRETIZATION;

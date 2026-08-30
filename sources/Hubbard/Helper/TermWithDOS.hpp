@@ -51,8 +51,8 @@ namespace Hubbard::Helper {
 			if (op.type == mrock::symbolic_operators::OperatorType::CDW 
 				|| op.type == mrock::symbolic_operators::OperatorType::Number)
 			{
-				auto jt = this->wick_spin_offset.find(op.indizes[0]);
-				if (jt == this->wick_spin_offset.end()) throw std::runtime_error("Something went wrong while looking up the spin indizes.");
+				auto jt = this->wick_spin_offset.find(op.indices[0]);
+				if (jt == this->wick_spin_offset.end()) throw std::runtime_error("Something went wrong while looking up the spin indices.");
 				index += jt->second;
 			}
 

@@ -16,7 +16,7 @@ void Plaquette::devidePlaquette(std::vector<Plaquette>& appendTo) {
      *	 |
      *   First / Second ->
      *
-     *	New values are at the position ABCDE (01234 as indizes)
+     *	New values are at the position ABCDE (01234 as indices)
      */
 
     Models::ModelParameters mp{parent->modelParameters};
