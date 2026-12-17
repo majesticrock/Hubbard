@@ -2,22 +2,20 @@
 #include "BaseDOS.hpp"
 
 namespace Hubbard::DensityOfStates {
-	struct Square : public BaseDOS {
-		static std::vector<abscissa_t> upper_border_to_abscissa;
-		static dos_precision b_minus_a_halved;
+struct Square : public BaseDOS {
+    static std::vector<abscissa_t> upper_border_to_abscissa;
+    static dos_precision b_minus_a_halved;
 
-		static constexpr coefficient_type LOWER_BORDER = -2;
-		static constexpr int DIMENSION = 2;
-		static constexpr int COORDINATION_NUMBER = 4;
+    static constexpr coefficient_type LOWER_BORDER = -2;
+    static constexpr int DIMENSION = 2;
+    static constexpr int COORDINATION_NUMBER = 4;
 
-		inline static std::size_t n_abscissa() noexcept {
-			return abscissa.size();
-		};
-		static global_floating_type computeValue(const global_floating_type& gamma);
+    inline static std::size_t n_abscissa() noexcept { return abscissa.size(); };
+    static global_floating_type computeValue(const global_floating_type& gamma);
 
-		virtual void computeValues() override;
+    virtual void computeValues() override;
 
-		template <class T>
-		using Integrator = DOSIntegrator<T, Square>;
-	};
-}
+    template <class T>
+    using Integrator = DOSIntegrator<T, Square>;
+};
+}  // namespace Hubbard::DensityOfStates

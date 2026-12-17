@@ -58,8 +58,7 @@ int main(int argc, char** argv) {
         if (input.getString("lattice_type") == "square") {
             Constants::setBasis(4 * Constants::DISCRETIZATION * Constants::DISCRETIZATION);
         } else if (input.getString("lattice_type") == "cube") {
-            Constants::setBasis(8 * Constants::DISCRETIZATION * Constants::DISCRETIZATION *
-                                Constants::DISCRETIZATION);
+            Constants::setBasis(8 * Constants::DISCRETIZATION * Constants::DISCRETIZATION * Constants::DISCRETIZATION);
         } else {
             Constants::setBasis(2 * Constants::DISCRETIZATION);
         }
